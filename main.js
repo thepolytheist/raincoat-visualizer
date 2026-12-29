@@ -92,7 +92,9 @@
     const cx = (y) => lerp(fx, hx, (y - 8) / 86);
     return [[hx + 8.5, 94, 2], [cx(50) + 6, 50, 30], [fx + 4.2, 8, 1.5], [fx - 4.2, 8, 1.5], [cx(50) - 5.5, 50, 30], [hx - 8.5, 94, 2]];
   }
+  // Ordinary shoe, and a mid-calf rubber boot with the trouser leg tucked in. Same point count, so they morph.
   const shoe = (fx) => [[fx - 7, 0, 1.5], [fx - 7.5, 9, 3], [fx + 5, 10, 3], [fx + 11, 6.2, 8], [fx + 18.5, 4.6, 4], [fx + 19.5, 0, 1.5]];
+  const boot = (fx) => [[fx - 7.5, 0, 1.5], [fx - 6.3, 31, 1.2], [fx + 6.3, 31, 1.2], [fx + 7, 10.5, 6], [fx + 19, 7, 5.5], [fx + 20, 0, 1.5]];
 
   const SKIN = [240, 194, 162];
   const HAIRC = [112, 78, 60];
@@ -108,6 +110,7 @@
     hat: new Spring(0),    // brimmed hat scale
     hoodOn: new Spring(1), // hood exists at all
     hoodUp: new Spring(1), // hood worn up vs folded down
+    boots: new Spring(0),  // 0 shoes, 1 rain boots
   };
 
   let parts = [];
@@ -126,10 +129,13 @@
       }
       list.push({ name, pts, gear, fill, x0, y0, x1, y1 });
     };
+    // Footwear counts as waterproof once it is more boot than shoe. Boots match the raincoat.
+    const b = springs.boots.x, booted = b > 0.5;
+    const footColor = mixRgb(SHOE, RAINCOAT, clamp(b, 0, 1));
     add('legBack', leg(-1.5, -3), false, rgb(TROUSER, 0.8));
-    add('shoeBack', shoe(-3), false, rgb(SHOE, 0.8));
+    add('shoeBack', lerpPts(shoe(-3), boot(-3), b), booted, rgb(footColor, 0.8));
     add('legFront', leg(1.5, 4), false, rgb(TROUSER));
-    add('shoeFront', shoe(4), false, rgb(SHOE));
+    add('shoeFront', lerpPts(shoe(4), boot(4), b), booted, rgb(footColor));
     add('neck', NECK, false, rgb(SKIN, 0.9));
     add('head', HEAD, false, rgb(SKIN));
     add('coat', lerpPts(COAT_RAIN, COAT_TRENCH, t), true, rgb(coatColor));
@@ -416,6 +422,17 @@
         ctx.restore();
       }
 
+      if ((p.name === 'shoeFront' || p.name === 'shoeBack') && springs.boots.x > 0.01) {
+        // darker sole and cuff on the rubber boots
+        const b = clamp(springs.boots.x, 0, 1);
+        ctx.save();
+        tracePts(p.pts); ctx.clip();
+        ctx.fillStyle = rgb(RAINCOAT, p.name === 'shoeBack' ? 0.52 : 0.64, b);
+        ctx.fillRect(-40, 0, 80, 1.7);
+        ctx.fillRect(-40, lerp(9, 31, b) - 2.6, 80, 2.6);
+        ctx.restore();
+      }
+
       if (p.name === 'hat') {
         const s = springs.hat.x;
         ctx.save();
@@ -510,12 +527,12 @@
   }
 
   // --------------------------------------------------------------------- UI
-  const ui = { coat: 'raincoat', head: 'builtin', angleTarget: -25, angle: -25 };
+  const ui = { coat: 'raincoat', head: 'builtin', feet: 'shoes', angleTarget: -25, angle: -25 };
   const el = {
     angle: $('#angle'), angleOut: $('#angleOut'), pct: $('#pct'), eff: $('#eff'),
     barWet: $('#barWet'), barShed: $('#barShed'),
     lWet: $('#lWet'), lShed: $('#lShed'), lDry: $('#lDry'),
-    segCoat: $('#segCoat'), segHead: $('#segHead'),
+    segCoat: $('#segCoat'), segHead: $('#segHead'), segFeet: $('#segFeet'),
     builtinLabel: $('#builtinLabel'), headNote: $('#headNote'),
   };
   const setText = (node, s) => { if (node.textContent !== s) node.textContent = s; };
@@ -526,6 +543,8 @@
     springs.hat.target = hat ? 1 : 0;
     springs.hoodOn.target = trench ? 0 : 1;
     springs.hoodUp.target = !trench && !hat ? 1 : 0;
+    springs.boots.target = ui.feet === 'boots' ? 1 : 0;
+    el.segFeet.dataset.idx = ui.feet === 'boots' ? '1' : '0';
     el.segCoat.dataset.idx = trench ? '1' : '0';
     el.segHead.dataset.idx = hat ? '1' : '0';
     setText(el.builtinLabel, trench ? 'Bare head' : 'Built-in hood');
@@ -543,6 +562,7 @@
   el.angle.addEventListener('input', () => { ui.angleTarget = Number(el.angle.value); showAngle(); });
   document.querySelectorAll('input[name="coat"]').forEach((r) => r.addEventListener('change', () => { ui.coat = r.value; applyOptions(); }));
   document.querySelectorAll('input[name="head"]').forEach((r) => r.addEventListener('change', () => { ui.head = r.value; applyOptions(); }));
+  document.querySelectorAll('input[name="feet"]').forEach((r) => r.addEventListener('change', () => { ui.feet = r.value; applyOptions(); }));
 
   let drag = null;
   stage.addEventListener('pointerdown', (e) => {

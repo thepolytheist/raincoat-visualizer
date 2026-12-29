@@ -1,7 +1,7 @@
 # How wet do you get?
 
 An interactive side-profile model of a man standing in wind-driven rain. Tilt the
-rain, swap his coat and headwear, and see which parts of his outline get wet.
+rain, swap his coat, headwear and footwear, and see which parts of his outline get wet.
 
 **Live page:** https://thepolytheist.github.io/raincoat-visualizer/
 
@@ -12,6 +12,8 @@ rain, swap his coat and headwear, and see which parts of his outline get wet.
 - **Coat** – a thigh-length raincoat or a below-the-knee trench coat.
 - **Headwear** – a brimmed rain hat, or whatever the coat comes with: a hood on
   the raincoat, nothing on the trench coat.
+- **Footwear** – ordinary shoes, or mid-calf rubber rain boots in the same yellow
+  as the raincoat.
 
 Every option animates smoothly into the next one, and the numbers follow the
 shapes as they move.
@@ -27,7 +29,8 @@ the page:
    rain reaches that piece;
 3. sorts each piece into one of three groups:
    - **getting wet** (pink) – rain reaches skin, trousers or shoes,
-   - **rain hits gear** (teal) – rain reaches the coat, hood or hat and runs off,
+   - **rain hits gear** (teal) – rain reaches the coat, hood, hat or rain boots
+     and runs off,
    - **out of the rain** – sheltered by something above it, or facing away;
 4. reports *wet length ÷ total outline length*.
 

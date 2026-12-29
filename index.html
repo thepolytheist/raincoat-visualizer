@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How wet do you get? Rain angle vs. rain gear</title>
-  <meta name="description" content="An interactive side-profile model of a person standing in wind-driven rain. Change the rain angle, the coat and the headwear, and see how much of the outline gets wet.">
+  <meta name="description" content="An interactive side-profile model of a person standing in wind-driven rain. Change the rain angle, the coat, the headwear and the footwear, and see how much of the outline gets wet.">
   <meta name="theme-color" content="#0b1022">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -62,6 +62,15 @@
             <label><input type="radio" name="head" value="hat"><span>Brimmed hat</span></label>
           </div>
           <p class="sub" id="headNote"></p>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Footwear</legend>
+          <div class="seg" id="segFeet" data-idx="0">
+            <span class="thumb"></span>
+            <label><input type="radio" name="feet" value="shoes" checked><span>Shoes</span></label>
+            <label><input type="radio" name="feet" value="boots"><span>Rain boots</span></label>
+          </div>
         </fieldset>
       </section>
 

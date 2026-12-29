@@ -73,15 +73,15 @@ html, body {
 .panel {
   background: var(--panel);
   border-left: 1px solid var(--line);
-  padding: 26px 24px 22px;
+  padding: 22px 24px 18px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .big {
-  font-size: 76px;
+  font-size: 68px;
   font-weight: 750;
   line-height: 0.95;
   letter-spacing: -0.03em;
@@ -90,7 +90,7 @@ html, body {
   text-shadow: 0 0 28px rgba(255, 90, 122, 0.35);
 }
 .big .unit { font-size: 38px; margin-left: 3px; letter-spacing: 0; }
-.big-label { margin: 8px 0 18px; font-size: 15px; color: var(--text); }
+.big-label { margin: 8px 0 16px; font-size: 15px; color: var(--text); }
 
 .bar {
   display: flex;
@@ -137,7 +137,7 @@ html, body {
 .eff b { color: var(--shed); font-weight: 650; }
 
 /* ---------- controls ---------- */
-.controls { display: grid; gap: 20px; }
+.controls { display: grid; gap: 15px; }
 .field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .field legend, .field-head label {
@@ -235,11 +235,11 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
 .seg input:checked + span { color: var(--text); }
 .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-.sub { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); min-height: 1.3em; }
+.sub { margin: 6px 2px 0; font-size: 12.5px; color: var(--muted); min-height: 1.3em; }
 
 .note {
   margin: auto 0 0;
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
   font-size: 12px;
   line-height: 1.5;
