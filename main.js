@@ -535,7 +535,10 @@
     segCoat: $('#segCoat'), segHead: $('#segHead'), segFeet: $('#segFeet'),
     builtinLabel: $('#builtinLabel'), headNote: $('#headNote'),
   };
-  const setText = (node, s) => { if (node.textContent !== s) node.textContent = s; };
+  // Both helpers skip a missing element: a browser can briefly pair a cached, older
+  // index.html with this script, and one absent control must not stop the page.
+  const setText = (node, s) => { if (node && node.textContent !== s) node.textContent = s; };
+  const setIdx = (node, on) => { if (node) node.dataset.idx = on ? '1' : '0'; };
 
   function applyOptions() {
     const trench = ui.coat === 'trench', hat = ui.head === 'hat';
@@ -544,9 +547,9 @@
     springs.hoodOn.target = trench ? 0 : 1;
     springs.hoodUp.target = !trench && !hat ? 1 : 0;
     springs.boots.target = ui.feet === 'boots' ? 1 : 0;
-    el.segFeet.dataset.idx = ui.feet === 'boots' ? '1' : '0';
-    el.segCoat.dataset.idx = trench ? '1' : '0';
-    el.segHead.dataset.idx = hat ? '1' : '0';
+    setIdx(el.segFeet, ui.feet === 'boots');
+    setIdx(el.segCoat, trench);
+    setIdx(el.segHead, hat);
     setText(el.builtinLabel, trench ? 'Bare head' : 'Built-in hood');
     setText(el.headNote, trench
       ? (hat ? '' : 'trench coats have no hood')
