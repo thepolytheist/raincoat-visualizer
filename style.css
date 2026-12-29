@@ -148,7 +148,7 @@ html, body {
   text-transform: uppercase;
   color: var(--muted);
 }
-.field legend { margin-bottom: 9px; }
+.field legend { margin-bottom: 9px; width: 100%; }
 output { font-size: 13.5px; color: var(--text); font-variant-numeric: tabular-nums; }
 
 input[type="range"] {
@@ -235,7 +235,8 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
 .seg input:checked + span { color: var(--text); }
 .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-.sub { margin: 6px 2px 0; font-size: 12.5px; color: var(--muted); min-height: 1.3em; }
+/* sits on the legend's line, so it never adds height under the control */
+.sub { float: right; font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 
 .note {
   margin: auto 0 0;

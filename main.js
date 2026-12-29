@@ -549,8 +549,8 @@
     el.segHead.dataset.idx = hat ? '1' : '0';
     setText(el.builtinLabel, trench ? 'Bare head' : 'Built-in hood');
     setText(el.headNote, trench
-      ? (hat ? '' : 'A trench coat has no hood of its own.')
-      : (hat ? 'The hood stays folded down behind the neck.' : ''));
+      ? (hat ? '' : 'trench coats have no hood')
+      : (hat ? 'hood folded down' : ''));
   }
 
   function showAngle() {
